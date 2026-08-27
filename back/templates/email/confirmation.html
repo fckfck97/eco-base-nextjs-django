@@ -1,0 +1,115 @@
+{% load i18n %}
+
+{% block subject %}
+    {% blocktrans %}¡Tu cuenta ha sido creada y activada con éxito!{% endblocktrans %}
+{% endblock subject %}
+
+{% block html_body %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% blocktrans %}Cuenta Activada{% endblocktrans %}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            background-color: #ffffff;
+            margin: 20px auto;
+            padding: 20px;
+            max-width: 600px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            background-color: #004d99;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .content {
+            padding: 20px;
+            font-size: 16px;
+            line-height: 1.5;
+            text-align: center;
+        }
+        .content p {
+            margin: 0 0 20px;
+        }
+        .content a {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #117c5d;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .footer {
+            background-color: #f4f4f4;
+            font-size: 12px;
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+        }
+        .social-links a {
+            margin: 0 10px;
+            text-decoration: none;
+        }
+        .social-links img {
+            width: 24px;
+            height: 24px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>{{ site_name }}</h1>
+        </div>
+        
+        <!-- Content -->
+        <div class="content">
+            <p>{% trans "¡Tu cuenta ha sido creada y está lista para usar!" %}</p>
+            <p>{% trans "Ahora puedes iniciar sesión en nuestra plataforma y disfrutar de todas las funcionalidades que hemos preparado para ti." %}</p>
+            {% with domain="tienda.creativeferrets.com" %}
+            <a href="{{ protocol }}://{{ domain }}/login" target="_blank">{% trans "Iniciar Sesión" %}</a>
+            {% endwith %}
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>{% trans "Síguenos en nuestras redes sociales:" %}</p>
+            <div class="social-links">
+                <a href="https://facebook.com" target="_blank">
+                    <img src="https://example.com/facebook-icon.png" alt="Facebook">
+                </a>
+                <a href="https://instagram.com" target="_blank">
+                    <img src="https://example.com/instagram-icon.png" alt="Instagram">
+                </a>
+                <a href="https://x.com" target="_blank">
+                    <img src="https://example.com/twitter-icon.png" alt="X">
+                </a>
+            </div>
+            <p>&copy; 2024 {{ site_name }}, {% trans "Todos los derechos reservados" %}</p>
+        </div>
+    </div>
+</body>
+</html>
+{% endblock html_body %}
